@@ -1,13 +1,8 @@
 # Ex02 Django ORM Web Application
-## Date: 
+## Date: 03-12-2026
 
 ## AIM
-To develop a Django Application to store and retrieve data from a E-Commerce Website Database for Amazon or Flipkart using Object Relational Mapping(ORM).
-
-
-## ENTITY RELATIONSHIP DIAGRAM
-
-
+To develop a Django application to store and retrieve Swiggy food delivery data using Object Relational Mapping (ORM).
 
 ## DESIGN STEPS
 
@@ -21,16 +16,38 @@ Create a new app in Django project
 Enter the code for admin.py and models.py
 
 ### STEP 4:
-Execute Django admin and create details for 10 books
+Execute Django admin and create records for 4 Swiggy entries.
 
 ## PROGRAM
+### admin.py
+```python
+from django.contrib import admin
+from .models import Swiggy, SwiggyAdmin
 
+admin.site.register(Swiggy, SwiggyAdmin)
+```
 
+### models.py
+```python
+from django.db import models
+from django.contrib import admin
+
+class Swiggy(models.Model):
+    sid = models.IntegerField()
+    sname = models.CharField(max_length=100)
+    price = models.IntegerField()
+    restaurant = models.CharField(max_length=100)
+    rating = models.FloatField()
+    delivery_time = models.CharField(max_length=50)
+
+class SwiggyAdmin(admin.ModelAdmin):
+    list_display = ('sid', 'sname', 'price', 'restaurant', 'rating', 'delivery_time')
+```
 
 ## OUTPUT
 
-Include the screenshot of your admin page.
-
+![Swiggy records in Django admin](Screenshot%202026-12-01%20171331.png)
+![Successfully added Swiggy record](Screenshot%202026-12-01%20171300.png)
 
 ## RESULT
-Thus the program for creating E-commerce website database using ORM hass been executed successfully
+The Django application successfully stores and displays Swiggy delivery records using ORM.
